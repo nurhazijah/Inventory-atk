@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Barang;
+use App\Barang;
 
 class BarangController extends Controller
 {
@@ -26,7 +26,7 @@ class BarangController extends Controller
      */
     public function create()
     {
-        //
+        return view('barang.create');
     }
 
     /**
@@ -36,9 +36,27 @@ class BarangController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
-    {
-        //
+{
+    $lastBarang = Barang::latest('id')->first();
+
+    if ($lastBarang) {
+        $lastNumber = (int) substr($lastBarang->kode_barang, 3);
+        $newNumber = $lastNumber + 1;
+    } else {
+        $newNumber = 1;
     }
+
+    $kodeBarang = 'BRG' . str_pad($newNumber, 3, '0', STR_PAD_LEFT);
+
+    Barang::create([
+        'nama_barang'   => $request->nama_barang,
+        'satuan'        => $request->satuan,
+        'stok'         => $request->stok,
+        'stok_minimum' => $request->stok_minimum,
+    ]);
+
+    return redirect('/barang');
+}
 
     /**
      * Display the specified resource.
@@ -59,7 +77,8 @@ class BarangController extends Controller
      */
     public function edit($id)
     {
-        //
+        $barang = Barang::findOrFail($id);
+        return view('barang.edit', compact('barang'));
     }
 
     /**
@@ -71,7 +90,17 @@ class BarangController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $barang = Barang::findOrFail($id);
+
+        $barang->update([
+            'nama_barang' => $request->nama_barang,
+            'satuan'      => $request->satuan,
+            'stok'       => $request->stok,
+            'stok_minimum' => $request->stok_minimum,
+        ]);
+
+        return redirect('/barang');
+
     }
 
     /**
@@ -82,6 +111,9 @@ class BarangController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $barang = Barang::findOrFail($id);
+        $barang->delete();
+
+        return redirect('/barang');
     }
 }

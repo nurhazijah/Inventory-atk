@@ -1,19 +1,18 @@
 <?php
 
-namespace App;\Models;
+namespace App;
 
-
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent;
+use Illuminate\Database\Eloquent\Model;
 
 class Barang extends Model
 {
+    protected $table = 'barang';
+
     protected $fillable = [
         'kode_barang',
         'nama_barang',
         'satuan',
-        'stock',
-        'stock_minimum',
-
+        'stok',
+        'stok_minimum',
     ];
 }
