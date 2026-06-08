@@ -11,8 +11,14 @@ class Barang extends Model
     protected $fillable = [
         'kode_barang',
         'nama_barang',
+        'kategori_id',
         'satuan',
         'stok',
         'stok_minimum',
     ];
+
+    public function kategori()
+{
+    return $this->belongsTo(Kategori::class, 'kategori_id');
+}
 }

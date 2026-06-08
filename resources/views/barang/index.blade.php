@@ -20,6 +20,7 @@
                         <th>No</th>
                         <th>Kode Barang</th>
                         <th>Nama Barang</th>
+                        <th>Kategori</th>
                         <th>Satuan</th>
                         <th>Stok</th>
                         <th>Stok Minimum</th>
@@ -28,33 +29,34 @@
                 </thead>
 
                 <tbody>
-                    @foreach($barang as $key => $b)
-                    <tr>
-                        <td>{{ $key + 1 }}</td>
-                        <td>{{ $b->kode_barang }}</td>
-                        <td>{{ $b->nama_barang }}</td>
-                        <td>{{ $b->satuan }}</td>
-                        <td>{{ $b->stok }}</td>
-                        <td>{{ $b->stok_minimum }}</td>
-                        <td>
-                            <a href="{{ route('barang.edit',$b->id) }}" class="btn btn-warning btn-sm">
-                                Edit
-                            </a>
+@foreach($barang as $key => $b)
+<tr>
+    <td>{{ $key + 1 }}</td>
+    <td>{{ $b->kode_barang }}</td>
+    <td>{{ $b->nama_barang }}</td>
+    <td>{{ $b->kategori->nama_kategori ?? '-' }}</td>
+    <td>{{ $b->satuan }}</td>
+    <td>{{ $b->stok }}</td>
+    <td>{{ $b->stok_minimum }}</td>
+    <td>
+        <a href="{{ route('barang.edit',$b->id) }}" class="btn btn-warning btn-sm">
+            Edit
+        </a>
 
-                            <form action="{{ route('barang.destroy',$b->id) }}"
-                                  method="POST"
-                                  style="display:inline;">
-                                @csrf
-                                @method('DELETE')
+        <form action="{{ route('barang.destroy',$b->id) }}" method="POST" style="display:inline;">
+    @csrf
+    @method('DELETE')
 
-                                <button type="submit" class="btn btn-danger btn-sm">
-                                    Hapus
-                                </button>
-                            </form>
-                        </td>
-                    </tr>
-                    @endforeach
-                </tbody>
+    <button type="submit"
+            class="btn btn-danger btn-sm"
+            onclick="return confirm('Yakin ingin menghapus data ini?')">
+        Hapus
+    </button>
+</form>
+    </td>
+</tr>
+@endforeach
+</tbody>
 
             </table>
 

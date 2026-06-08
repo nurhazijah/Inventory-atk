@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Barang;
+use App\Kategori;
 
 class BarangController extends Controller
 {
@@ -15,8 +16,9 @@ class BarangController extends Controller
     public function index()
     {
         $barang = Barang::all();
-
-        return view('barang.index', compact ('barang'));
+        return view('barang.index', compact('barang'));
+   
+       
     }
 
     /**
@@ -26,7 +28,9 @@ class BarangController extends Controller
      */
     public function create()
     {
-        return view('barang.create');
+        $kategori = Kategori::all();
+
+    return view('barang.create', compact('kategori'));
     }
 
     /**
@@ -48,12 +52,15 @@ class BarangController extends Controller
 
     $kodeBarang = 'BRG' . str_pad($newNumber, 3, '0', STR_PAD_LEFT);
 
+    
     Barang::create([
-        'nama_barang'   => $request->nama_barang,
-        'satuan'        => $request->satuan,
-        'stok'         => $request->stok,
-        'stok_minimum' => $request->stok_minimum,
-    ]);
+    'kode_barang'   => $kodeBarang,
+    'kategori_id'   => $request->kategori_id,
+    'nama_barang'   => $request->nama_barang,
+    'satuan'        => $request->satuan,
+    'stok'          => $request->stok,
+    'stok_minimum'  => $request->stok_minimum,
+]);
 
     return redirect('/barang');
 }
