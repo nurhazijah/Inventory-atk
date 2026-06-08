@@ -4,28 +4,26 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Barang;
+<<<<<<< HEAD
 use App\Kategori;
+=======
+>>>>>>> 423d314134825ba20a4cefc2cfb93b764e4bff8e
 
 class BarangController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index()
     {
         $barang = Barang::all();
+<<<<<<< HEAD
         return view('barang.index', compact('barang'));
    
        
+=======
+
+        return view('barang.index', compact('barang'));
+>>>>>>> 423d314134825ba20a4cefc2cfb93b764e4bff8e
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         $kategori = Kategori::all();
@@ -33,12 +31,6 @@ class BarangController extends Controller
     return view('barang.create', compact('kategori'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
 {
     $lastBarang = Barang::latest('id')->first();
@@ -76,25 +68,12 @@ class BarangController extends Controller
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function edit($id)
     {
         $barang = Barang::findOrFail($id);
         return view('barang.edit', compact('barang'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, $id)
     {
         $barang = Barang::findOrFail($id);
@@ -110,12 +89,6 @@ class BarangController extends Controller
 
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
         $barang = Barang::findOrFail($id);
