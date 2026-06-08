@@ -4,24 +4,14 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Barang;
-<<<<<<< HEAD
 use App\Kategori;
-=======
->>>>>>> 423d314134825ba20a4cefc2cfb93b764e4bff8e
 
 class BarangController extends Controller
 {
     public function index()
     {
         $barang = Barang::all();
-<<<<<<< HEAD
         return view('barang.index', compact('barang'));
-   
-       
-=======
-
-        return view('barang.index', compact('barang'));
->>>>>>> 423d314134825ba20a4cefc2cfb93b764e4bff8e
     }
 
     public function create()
