@@ -63,12 +63,10 @@
     <div class="sidebar">
         <h3>Inventory ATK</h3>
 
-        <a href="#">Dashboard</a>
-        <a href="#">Data Barang</a>
-        <a href="#">Barang Masuk</a>
-        <a href="#">Barang Keluar</a>
-        <a href="#">Kategori</a>
-        <a href="#">Laporan</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/barang">Data Barang</a>
+        <a href="/stok-masuk">Barang Masuk</a>
+        <a href="/pengeluaran">Barang Keluar</a>
     </div>
 
     <!-- Content -->
@@ -89,10 +87,12 @@
             + Tambah Barang
         </button>
 
-        <button class="btn btn-danger">
-            Logout
-        </button>
-
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="btn btn-danger">
+                Logout
+            </button>
+        </form>
     </div>
 
 </div>
