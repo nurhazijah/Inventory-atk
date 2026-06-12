@@ -1,29 +1,19 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\StokMasukController;
 use App\Http\Controllers\PengeluaranController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-*/
-
 Route::get('/', 'DashboardController@index');
 
 Route::resource('barang', 'BarangController');
-
 Route::resource('kategori', KategoriController::class);
+
 Route::get('/dashboard', [DashboardController::class, 'index']);
 
-Auth::routes();
-
-Route::get('/home', 'HomeController@index')->name('home');
-
+Route::get('/laporan', 'LaporanController@index')->name('laporan.index');
 
 /*
 |--------------------------------------------------------------------------
